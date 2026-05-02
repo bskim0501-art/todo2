@@ -1,0 +1,268 @@
+/* ── Layout ── */
+.app {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 60px 20px 40px;
+}
+
+/* ── Title ── */
+.app-title {
+  text-align: center;
+  font-size: 80px;
+  font-weight: 100;
+  letter-spacing: -3px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 24px;
+  line-height: 1;
+}
+
+/* ── Card ── */
+.todo-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 30px 60px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* ── Input row ── */
+.todo-input-row {
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.toggle-all-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ccc;
+  font-size: 20px;
+  padding: 0 10px 0 0;
+  transform: rotate(90deg);
+  transition: color 0.2s;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.toggle-all-btn.active {
+  color: #6366f1;
+}
+
+.toggle-all-btn:hover {
+  color: #555;
+}
+
+.todo-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 18px;
+  padding: 18px 0;
+  color: #333;
+  background: transparent;
+  font-family: inherit;
+}
+
+.todo-input::placeholder {
+  color: #ccc;
+  font-style: italic;
+}
+
+/* ── List ── */
+.todo-list {
+  list-style: none;
+}
+
+.todo-item {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.12s;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item:hover {
+  background: #fafafa;
+}
+
+.todo-view {
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  min-height: 58px;
+}
+
+/* ── Custom checkbox ── */
+.todo-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.todo-check:hover:not(:checked) {
+  border-color: #a5b4fc;
+}
+
+.todo-check:checked {
+  border-color: #6366f1;
+  background: #6366f1;
+}
+
+.todo-check:checked::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ── Label ── */
+.todo-label {
+  flex: 1;
+  padding: 0 14px;
+  font-size: 16px;
+  color: #333;
+  cursor: text;
+  line-height: 1.5;
+  word-break: break-word;
+  transition: color 0.2s;
+  user-select: none;
+}
+
+.todo-item.completed .todo-label {
+  color: #bbb;
+  text-decoration: line-through;
+}
+
+/* ── Delete button ── */
+.todo-delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ccc;
+  font-size: 16px;
+  padding: 4px 6px;
+  opacity: 0;
+  transition: color 0.15s, opacity 0.15s;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.todo-item:hover .todo-delete-btn {
+  opacity: 1;
+}
+
+.todo-delete-btn:hover {
+  color: #ef4444;
+}
+
+/* ── Edit input ── */
+.todo-edit-input {
+  display: block;
+  width: calc(100% - 36px);
+  margin: 9px 18px;
+  padding: 10px 14px;
+  border: 2px solid #6366f1;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+  color: #333;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* ── Empty states ── */
+.empty-state,
+.empty-filter {
+  padding: 28px 18px;
+  text-align: center;
+  color: #bbb;
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* ── Footer ── */
+.todo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 18px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 13px;
+  color: #999;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #fafafa;
+}
+
+.todo-count strong {
+  color: #555;
+  font-weight: 600;
+}
+
+.filter-group {
+  display: flex;
+  gap: 4px;
+}
+
+.filter-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 3px 10px;
+  cursor: pointer;
+  color: #888;
+  font-size: 12px;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.filter-btn:hover {
+  border-color: #e0e0e0;
+  color: #555;
+}
+
+.filter-btn.active {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #aaa;
+  font-size: 12px;
+  font-family: inherit;
+  transition: color 0.15s;
+  padding: 3px 0;
+}
+
+.clear-btn:hover {
+  color: #ef4444;
+  text-decoration: underline;
+}
+
+/* ── Hint ── */
+.app-hint {
+  text-align: center;
+  margin-top: 32px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+}
